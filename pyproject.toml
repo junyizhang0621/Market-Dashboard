@@ -1,0 +1,28 @@
+[project]
+name = "market-dashboard"
+version = "0.1.0"
+description = "Daily index risk dashboard for S&P 500 and Nasdaq-100 proxy portfolios."
+requires-python = ">=3.10"
+dependencies = [
+  "duckdb>=1.0",
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "plotly>=5.20",
+  "pyarrow>=14.0",
+  "scikit-learn>=1.3",
+  "scipy>=1.10",
+  "streamlit>=1.34,<1.57",
+  "yfinance>=0.2.40",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+market-dashboard = "market_dashboard.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
